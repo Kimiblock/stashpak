@@ -323,13 +323,19 @@ func cmdlineDispatcher(logger *log.Logger, warn *log.Logger) {
 					warn.Println("Configuration", file, "failed to pass validation:", errs)
 				}
 			}
-		case "install-local", "build", "build-local":
+		case "install-local":
 			wd, err := os.Getwd()
 			if err != nil {
 				warn.Fatalln("Could not get working directory:", err)
 			}
 			deps := buildPackage(wd, logger, warn)
 			instSlice(deps, logger, warn)
+		case "build", "build-local":
+			wd, err := os.Getwd()
+			if err != nil {
+				warn.Fatalln("Could not get working directory:", err)
+			}
+			buildPackage(wd, logger, warn)
 		case "get", "install":
 			updateRepo(logger, warn)
 			if len(cmdSlice) < 2 {
